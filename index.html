@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyCast – Weather App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><span aria-hidden="true">⛅</span> SkyCast</h1>
+    <form id="search-form" role="search">
+      <label for="city" class="sr-only">City name</label>
+      <input id="city" type="search" placeholder="Search a city" autocomplete="off">
+      <button>Search</button>
+      <ul id="suggestions" aria-label="Matching cities" hidden></ul>
+    </form>
+    <nav aria-label="Weather controls">
+      <button id="locate" type="button">📍 My location</button>
+      <button id="unit" type="button"></button>
+      <button id="theme" type="button"></button>
+      <button id="refresh" type="button" disabled>↻ Refresh</button>
+    </nav>
+  </header>
+
+  <main>
+    <p id="loading" role="status" hidden><span class="spinner"></span> <span id="loading-text"></span></p>
+    <p id="error" role="alert" hidden></p>
+    <section id="recent" aria-label="Recently searched" hidden>
+      <span>Recent:</span> <span id="recent-list"></span>
+      <button id="clear" type="button">Clear history</button>
+    </section>
+    <section id="empty" class="card">
+      <h2>Where are you checking the weather?</h2>
+      <p>Type a city name above and press Enter, or use your location.</p>
+    </section>
+
+    <div id="dashboard" hidden aria-live="polite">
+      <section id="current" class="card"></section>
+      <section id="details" aria-label="Weather details"></section>
+      <section class="card">
+        <h2>Next 24 hours</h2>
+        <ol id="hourly" tabindex="0"></ol>
+      </section>
+      <section class="card">
+        <h2>7-day forecast</h2>
+        <ol id="daily"></ol>
+      </section>
+    </div>
+  </main>
+  <footer>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). City data from GeoNames.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
